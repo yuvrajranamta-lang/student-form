@@ -1,0 +1,195 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --green: #168451;
+  --green-dark: #106b40;
+  --text: #24332d;
+  --muted: #829087;
+  --field: #f2f5f3;
+}
+body {
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+  background:
+    linear-gradient(115deg, rgba(8, 35, 27, .72), rgba(12, 62, 43, .35)),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85") center/cover fixed;
+}
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+}
+.form-box {
+  width: min(100%, 490px);
+  padding: 34px 38px 25px;
+  background: rgba(255, 255, 255, .97);
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 18px;
+  box-shadow: 0 22px 65px rgba(0,0,0,.28);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #e7ece8;
+  margin-bottom: 25px;
+}
+.tab {
+  border: 0;
+  background: transparent;
+  color: #9aa49e;
+  padding: 10px 8px 15px;
+  font: 500 15px "Poppins", sans-serif;
+  cursor: pointer;
+  transition: color .3s ease;
+}
+.tab.active { color: var(--green); font-weight: 600; }
+.tab-underline {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 50%;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--green);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.tab-underline.move-right { transform: translateX(100%); }
+.form-heading { text-align: center; margin-bottom: 22px; }
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: white;
+  background: linear-gradient(135deg, #1c9a62, #116b43);
+  font-size: 19px;
+}
+.form-heading h1 { font-size: 23px; font-weight: 600; letter-spacing: -.5px; }
+.form-heading p { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.field {
+  min-width: 0;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 13px;
+  margin: 0 0 12px;
+  background: var(--field);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.input-grid .field { margin: 0; }
+.field:focus-within {
+  background: white;
+  border-color: rgba(22,132,81,.5);
+  box-shadow: 0 0 0 3px rgba(22,132,81,.09);
+}
+.field > span { color: #8a9990; font-size: 14px; width: 16px; text-align: center; flex: 0 0 16px; }
+.field input, .field select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: 400 12px "Poppins", sans-serif;
+}
+.field input::placeholder { color: #9aa59e; }
+.field select { color: #9aa59e; cursor: pointer; }
+.field select:valid { color: var(--text); }
+.password-toggle {
+  flex: 0 0 auto;
+  padding: 5px 0 5px 4px;
+  color: #8a9990;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.password-hint {
+  margin: 12px 2px 8px;
+  color: #7a8980;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.password-hint i { color: var(--green); margin-right: 4px; }
+.form-message {
+  min-height: 17px;
+  margin: 4px 2px 8px;
+  font-size: 11px;
+  color: #c0392b;
+}
+.form-message.success { color: var(--green-dark); }
+.submit-btn {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #188b56, #116b43);
+  color: white;
+  font: 500 13px "Poppins", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(22,132,81,.2);
+  transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.submit-btn i { margin-left: 8px; font-size: 11px; }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 11px 22px rgba(22,132,81,.27); filter: brightness(1.04); }
+.submit-btn:active { transform: translateY(0); }
+.switch-note { margin-top: 17px; text-align: center; color: #87938b; font-size: 11px; }
+.text-button { border: 0; background: none; color: var(--green); font: 600 11px "Poppins", sans-serif; cursor: pointer; }
+.text-button:hover { color: var(--green-dark); text-decoration: underline; }
+.form-panel { display: none; animation: fadeUp .35s ease both; }
+.form-panel.active-panel { display: block; }
+#signinForm { padding-top: 3px; }
+.forgot-row { display: flex; justify-content: flex-end; margin: -3px 2px 7px; }
+.demo-note {
+  margin-top: 20px;
+  padding-top: 13px;
+  border-top: 1px solid #edf0ee;
+  color: #98a29c;
+  font-size: 9px;
+  text-align: center;
+}
+.demo-note i { color: #6d9b80; margin-right: 4px; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 25px;
+  transform: translate(-50%, 20px);
+  padding: 11px 17px;
+  max-width: calc(100% - 32px);
+  border-radius: 9px;
+  background: #173d2c;
+  color: white;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 520px) {
+  .form-box { padding: 27px 20px 21px; }
+  .input-grid { grid-template-columns: 1fr; gap: 10px; }
+  .form-heading h1 { font-size: 21px; }
+}
+@media (max-height: 760px) and (min-width: 521px) {
+  .container { align-items: flex-start; }
+  .form-box { margin: 12px 0; }
+}
